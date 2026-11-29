@@ -1,0 +1,282 @@
+{
+  "message_counter": 30108,
+  "clan": {
+    "name": "StrayLegends",
+    "player_count": 39
+  },
+  "players": [
+    {
+      "Player": "RetroTools",
+      "PlayerID": 123602689,
+      "ATK": 3689,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Mr.keke",
+      "PlayerID": 32595492,
+      "ATK": 2176296,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Silverkelt",
+      "PlayerID": 16089194,
+      "ATK": 2745443,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Pumchi",
+      "PlayerID": 36760012,
+      "ATK": 2350571,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "tiepls",
+      "PlayerID": 70992848,
+      "ATK": 3075355,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "Jaylimmy",
+      "PlayerID": 79546282,
+      "ATK": 2829824,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "CussieAunt",
+      "PlayerID": 21375497,
+      "ATK": 3414969,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "PapaSmurf654",
+      "PlayerID": 85232848,
+      "ATK": 2330159,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "TheKO",
+      "PlayerID": 86763402,
+      "ATK": 2132067,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Adeebja",
+      "PlayerID": 63623852,
+      "ATK": 3231315,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "dhayyyyy",
+      "PlayerID": 86731946,
+      "ATK": 2898933,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "LoveSosa1",
+      "PlayerID": 19157963,
+      "ATK": 2980695,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Hahachris",
+      "PlayerID": 54292755,
+      "ATK": 2811827,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "silverjaxツ",
+      "PlayerID": 56222416,
+      "ATK": 1997096,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "rank1Stoppls",
+      "PlayerID": 22689148,
+      "ATK": 2332877,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "FryerofChicken",
+      "PlayerID": 33921460,
+      "ATK": 2668722,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "Collador",
+      "PlayerID": 60345662,
+      "ATK": 2666908,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "RyeWhiskey",
+      "PlayerID": 73704945,
+      "ATK": 2721279,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "Piercerrr",
+      "PlayerID": 78565039,
+      "ATK": 2746349,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "TripyJ",
+      "PlayerID": 22215467,
+      "ATK": 2927729,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "raccoonraccoon",
+      "PlayerID": 59999072,
+      "ATK": 2578099,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "lexidormor",
+      "PlayerID": 37634323,
+      "ATK": 2201040,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Retroˢᵗʳᵃʸ",
+      "PlayerID": 68703097,
+      "ATK": 3622523,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "Ur$hi⁸",
+      "PlayerID": 79561850,
+      "ATK": 3957531,
+      "Role": "Leader",
+      "RoleCode": 1
+    },
+    {
+      "Player": "csider",
+      "PlayerID": 68362673,
+      "ATK": 2970999,
+      "Role": "Vice Leader",
+      "RoleCode": 2
+    },
+    {
+      "Player": "p34nUtㅣStray",
+      "PlayerID": 19977423,
+      "ATK": 2416936,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "AntonSh",
+      "PlayerID": 50882530,
+      "ATK": 3221497,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "MrStarrr",
+      "PlayerID": 11371716,
+      "ATK": 2405670,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "B1inK",
+      "PlayerID": 60604607,
+      "ATK": 2555482,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Retrσ",
+      "PlayerID": 72039113,
+      "ATK": 4005044,
+      "Role": "Vice Leader",
+      "RoleCode": 2
+    },
+    {
+      "Player": "tRx",
+      "PlayerID": 30473184,
+      "ATK": 2479222,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "RL325660ㅣStray",
+      "PlayerID": 86991274,
+      "ATK": 3105354,
+      "Role": "Glory Member",
+      "RoleCode": 3
+    },
+    {
+      "Player": "Benben",
+      "PlayerID": 41507187,
+      "ATK": 3685177,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "SC—chickensteve",
+      "PlayerID": 88444519,
+      "ATK": 2803447,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "aNikˢᵗʳᵃʸ",
+      "PlayerID": 53570069,
+      "ATK": 2568651,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Silverkelt2!",
+      "PlayerID": 51841677,
+      "ATK": 3077712,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "Tripsixes",
+      "PlayerID": 62730593,
+      "ATK": 3321950,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "MONSTERA",
+      "PlayerID": 34984610,
+      "ATK": 2302376,
+      "Role": "Member",
+      "RoleCode": 4
+    },
+    {
+      "Player": "eurxㅣStray",
+      "PlayerID": 74865679,
+      "ATK": 2199770,
+      "Role": "Member",
+      "RoleCode": 4
+    }
+  ]
+}

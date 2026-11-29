@@ -2,10 +2,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-BASE_DIRECTORY = Path(__file__).parent
+BASE_DIRECTORY = Path(__file__).resolve().parents[2]
 
-FETCHER = BASE_DIRECTORY / "cx_request_test.py"
-DECODER = BASE_DIRECTORY / "cx_decoder.py"
+FETCHER = BASE_DIRECTORY / "scripts" / "request" / "cx_request_test.py"
+DECODER = BASE_DIRECTORY / "scripts" / "decoder" / "cx_decoder.py"
 
 
 def run_script(script):

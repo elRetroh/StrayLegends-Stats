@@ -1,19 +1,29 @@
 from pathlib import Path
 import requests
 
+# ==========================================
+# Configuration
+# ==========================================
+
 URL = "https://prod-game.survivorio.com/"
 
-BASE_DIRECTORY = Path(__file__).parent
-REQUEST_FILE = BASE_DIRECTORY / "cx_request.data"
-RESPONSE_FILE = BASE_DIRECTORY / "cx_content.data"
+BASE_DIRECTORY = Path(__file__).resolve().parents[2]
 
-DXX_CHECK = "BD09E0B15B49FFA0D1AC10B70BB507FE89D88CFE9ACC4A83DCC231DFFB654502"
+REQUEST_FILE = BASE_DIRECTORY / "captures" / "requests" / "lme_request.data"
+RESPONSE_FILE = BASE_DIRECTORY / "captures" / "content" / "lme_content.data"
 
+# Insert the original DxxCheck value locally.
+DXX_CHECK = "DD510258651F3E9883A91F3409370DF7C26B18993330E42B20860029A434CAE0"
+
+
+# ==========================================
+# Send Request
+# ==========================================
 
 def main():
 
-    print("CX Request Replay Test")
-    print("======================")
+    print("LME Request Replay Test")
+    print("=======================")
 
     if not REQUEST_FILE.exists():
         raise FileNotFoundError(REQUEST_FILE)
@@ -26,11 +36,11 @@ def main():
         "User-Agent": "UnityPlayer/2022.3.62f2 (UnityWebRequest/1.0, libcurl/8.10.1-DEV)",
         "Accept": "*/*",
         "Accept-Encoding": "gzip, deflate",
-        "DxxVersion": "5410",
-        "DxxHotVersion": "5400",
+        "DxxVersion": "5400",
+        "DxxHotVersion": "4520",
         "DxxTime": "0",
         "DxxCheck": DXX_CHECK,
-        "DxxType": "31009",
+        "DxxType": "30905",
         "DxxREQ": "oy7c",
         "GAME_PLATFORM": "Android",
         "Content-Type": "application/octet-stream",
@@ -47,6 +57,7 @@ def main():
     )
 
     print(f"\nHTTP Status: {response.status_code}")
+
     response.raise_for_status()
 
     response_data = response.content
@@ -63,11 +74,13 @@ def main():
     print(f"Declared Body Length: {body_length}")
     print(f"Actual Body Length: {len(response_data) - 6}")
 
-    if packet_type != 31010:
-        raise ValueError("Unexpected CX response packet type.")
+    if packet_type != 30906:
+        raise ValueError("Invalid server response.")
+        return
 
     if body_length != len(response_data) - 6:
-        raise ValueError("CX response packet length mismatch.")
+        raise ValueError("Invalid server response.")
+        return
 
     RESPONSE_FILE.write_bytes(response_data)
 

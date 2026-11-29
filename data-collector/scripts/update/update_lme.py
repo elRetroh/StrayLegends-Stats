@@ -6,10 +6,10 @@ import sys
 # Configuration
 # ==========================================
 
-BASE_DIRECTORY = Path(__file__).parent
+BASE_DIRECTORY = Path(__file__).resolve().parents[2]
 
-FETCHER = BASE_DIRECTORY / "lme_request_test.py"
-DECODER = BASE_DIRECTORY / "lme_decoder.py"
+FETCHER = BASE_DIRECTORY / "scripts" / "request" / "lme_request_test.py"
+DECODER = BASE_DIRECTORY / "scripts" / "decoder" / "lme_decoder.py"
 
 
 # ==========================================

@@ -77,26 +77,49 @@ function updateDashboard() {
 
 async function loadStatsPlayers() {
     try {
-        const response = await fetch("data/player/current.json");
+        // Load current clan names, IDs, and ATK
+        const rosterResponse = await fetch("Data/clan/clan_roster.json");
 
-        if (!response.ok) {
-            throw new Error(`Could not load player data: ${response.status}`);
+        if (!rosterResponse.ok) {
+            throw new Error(`Could not load clan roster: ${rosterResponse.status}`);
         }
 
-        const decodedPlayers = await response.json();
+        const rosterData = await rosterResponse.json();
 
-        players = decodedPlayers.map(player => ({
-            name: player.name,
-            totalAtk: player.atk,
-            relicCore: player.relic_total,
-            transmuteCore: player.transmute_total,
-            resoChip: player.reso?.reso_chips ?? 0,
-            awakeningCore: player.awakening?.awakening_cores_low ?? 0,
-            awakeningCoreHigh: player.awakening?.awakening_cores_high ?? 0
-        }));
+        // Keep existing progression data where a player name matches
+        const statsResponse = await fetch("data/player/current.json");
+        const statsByName = new Map();
+
+        if (statsResponse.ok) {
+            const statsPlayers = await statsResponse.json();
+
+            statsPlayers.forEach(player => {
+                statsByName.set(player.name, player);
+            });
+        } else {
+            console.warn(
+                "Could not load supplementary Stats data; progression columns will show 0."
+            );
+        }
+
+        players = rosterData.players.map(player => {
+            const stats = statsByName.get(player.Player) || {};
+
+            return {
+                name: player.Player,
+                playerId: player.PlayerID,
+                totalAtk: player.ATK ?? 0,
+                relicCore: stats.relic_total ?? 0,
+                transmuteCore: stats.transmute_total ?? 0,
+                resoChip: stats.reso?.reso_chips ?? 0,
+                awakeningCore: stats.awakening?.awakening_cores_low ?? 0,
+                awakeningCoreHigh: stats.awakening?.awakening_cores_high ?? 0
+            };
+        });
 
         updateDashboard();
         renderPlayerTable();
+
     } catch (error) {
         console.error("Error loading Stats players:", error);
     }
@@ -109,7 +132,6 @@ let currentSort = "totalAtk";
 let sortDescending = true;
 
 function renderPlayerTable() {
-
     const tableBody = document.getElementById("playerTableBody");
 
     const search = document.getElementById("playerSearch")
@@ -118,7 +140,6 @@ function renderPlayerTable() {
     const filteredPlayers = players
         .filter(player => player.name.toLowerCase().includes(search))
         .sort((a, b) => {
-
             const valueA = a[currentSort];
             const valueB = b[currentSort];
 
@@ -131,17 +152,15 @@ function renderPlayerTable() {
             return sortDescending
                 ? valueB - valueA
                 : valueA - valueB;
-
         });
 
     tableBody.innerHTML = "";
 
     filteredPlayers.forEach(player => {
-
         const row = document.createElement("tr");
 
         row.innerHTML = `
-            <td class="player-name">${player.name}</td>
+            <td class="player-name" title="Player ID: ${player.playerId}">${player.name}</td>
             <td>${player.totalAtk.toLocaleString()}</td>
             <td>${player.relicCore}</td>
             <td>${player.transmuteCore}</td>
@@ -150,9 +169,7 @@ function renderPlayerTable() {
         `;
 
         tableBody.appendChild(row);
-
     });
-
 }
 
 //This loads the cx player data from the Json file

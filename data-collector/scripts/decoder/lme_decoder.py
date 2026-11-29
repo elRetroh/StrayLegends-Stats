@@ -1,5 +1,5 @@
 # ==========================================
-# Stray Legends - Cosmic Expedition Decoder
+# Stray Legends - LME Decoder
 # ==========================================
 
 from pathlib import Path
@@ -8,14 +8,14 @@ from datetime import datetime
 
 
 # Packet configuration
-PACKET_TYPE = 31010
+PACKET_TYPE = 30906
 HEADER_SIZE = 6
 
 # Location of our test packet
-PACKET_FILE = Path(__file__).parent / "cx_content.data"
+PACKET_FILE = Path(__file__).resolve().parents[2] / "captures" / "content" / "lme_content.data"
 
 # Data storage locations
-DATA_DIRECTORY = Path(__file__).parent.parent / "data" / "cx"
+DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "lme"
 
 CURRENT_FILE = DATA_DIRECTORY / "current.json"
 
@@ -139,7 +139,7 @@ def decode_player(player_data):
         "rank": None,
         "player_id": None,
         "name": None,
-        "cx_score": 0
+        "lme_score": 0
 }
 
     for field in fields:
@@ -157,54 +157,85 @@ def decode_player(player_data):
             player["name"] = value.decode("utf-8")
 
         elif field_number == 6:
-            player["cx_score"] = value
+            player["lme_score"] = value
 
     return player
 
 # adds historical data
-def save_cx_data(players):
+def save_lme_data(players):
 
     # Create directories if they don't exist
     HISTORY_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
-    # Check whether current data already exists
-    if CURRENT_FILE.exists():
-
-        with CURRENT_FILE.open("r", encoding="utf-8") as file:
-            previous_players = json.load(file)
-
-        # Only archive if the data has changed
-        if previous_players != players:
-
-            timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
-
-            history_file = HISTORY_DIRECTORY / f"{timestamp}.json"
-
-            # Move previous data into historical storage
-            CURRENT_FILE.replace(history_file)
-
-    # Save the latest leaderboard
+    # Always update the current leaderboard
     with CURRENT_FILE.open("w", encoding="utf-8") as file:
         json.dump(players, file, indent=4, ensure_ascii=False)
 
-    # Retrieve historical files, newest first
-    history_files = sorted(
-        HISTORY_DIRECTORY.glob("*.json"),
-        key=lambda file: file.name,
-        reverse=True
-    )
-
-    # Remove anything beyond our retention limit
-    for old_file in history_files[MAX_HISTORY:]:
-
-        old_file.unlink()
-
     print(f"\nCurrent data saved: {CURRENT_FILE.name}")
-    print(f"Historical versions retained: {min(len(history_files), MAX_HISTORY)}")
+
+    # Save the last updated timestamp
+    timestamp_file = CURRENT_FILE.parent / "last_updated.json"
+
+    with timestamp_file.open("w", encoding="utf-8") as file:
+        json.dump({
+            "last_updated": datetime.now().astimezone().isoformat(timespec="minutes")
+        }, file, indent=4)
+
+    print("Last updated timestamp saved.")
+
+    # Create or update this week's snapshot on Wednesday
+    if datetime.now().weekday() == 2:
+
+        snapshot_date = datetime.now().strftime("%Y-%m-%d")
+        history_file = HISTORY_DIRECTORY / f"{snapshot_date}.json"
+
+        with history_file.open("w", encoding="utf-8") as file:
+            json.dump(players, file, indent=4, ensure_ascii=False)
+
+        # Keep this week plus the three previous weekly snapshots
+        history_files = sorted(
+            (
+                file for file in HISTORY_DIRECTORY.glob("*.json")
+                if file.name != "index.json"
+            ),
+            key=lambda file: file.name,
+            reverse=True
+        )
+
+        for old_file in history_files[4:]:
+            old_file.unlink()
+
+        # Create an index of the available weekly snapshots
+        history_files = sorted(
+            (
+                file for file in HISTORY_DIRECTORY.glob("*.json")
+                if file.name != "index.json"
+            ),
+            key=lambda file: file.name,
+            reverse=True
+        )
+
+        history_index = [
+            file.name
+            for file in history_files
+        ]
+
+        index_file = HISTORY_DIRECTORY / "index.json"
+
+        with index_file.open("w", encoding="utf-8") as file:
+            json.dump(history_index, file, indent=4)
+
+        print(f"Weekly snapshot saved: {history_file.name}")
+        print(f"Weekly snapshots retained: {min(len(history_files), 4)}")
+
+    else:
+        print("No weekly snapshot created (not Wednesday).")
+
+
 
 def main():
 
-    print("Stray Legends - CX Decoder")
+    print("Stray Legends - LME Decoder")
     print("==========================")
 
     # Check that our file exists
@@ -220,9 +251,9 @@ def main():
     # Decode packet
     protobuf_data = decode_packet(packet_data)
 
-    print("\n--- CX Player Records ---")
+    print("\n--- LME Player Records ---")
 
-    print("Rank\tPlayer ID\tName\tCX Score")
+    print("Rank\tPlayer ID\tName\tLME Score")
 
     fields = parse_protobuf_fields(protobuf_data)
 
@@ -242,13 +273,13 @@ def main():
             f"Rank: {player.get('rank')}\t "
             f"ID: {player.get('player_id')}\t "
             f"Name: {player.get('name')}\t "
-            f"Score: {player.get('cx_score')}"
+            f"Score: {player.get('lme_score')}"
         )
 
     print(f"\nTotal players found: {len(players)}")
 
     # Export player records to JSON
-    save_cx_data(players)
+    save_lme_data(players)
 
 
 if __name__ == "__main__":
