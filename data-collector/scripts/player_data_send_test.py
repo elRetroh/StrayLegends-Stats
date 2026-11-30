@@ -1,36 +1,71 @@
 from pathlib import Path
+import json
+import logging
+import re
 import requests
+import time
 
-# Sends the locally built player request packet and saves the raw response.
-# Keep DXX_CHECK private; set it to the value from your own current capture.
+
 URL = "https://prod-game.survivorio.com/"
 
-BASE_DIRECTORY = Path(__file__).resolve().parents[1]
-REQUEST_FILE = BASE_DIRECTORY / "generated" / "requests" / "player_data_request.data"
-RESPONSE_FILE = BASE_DIRECTORY / "responses" / "player_data_response.data"
+# Find the data-collector folder by locating clan_requests.json.
+SCRIPT_DIRECTORY = Path(__file__).resolve().parent
 
-DXX_CHECK = "A29830CEDCE14F47508A72790F847FF2DA9A71029C057CD29C630227BB104D03"
+BASE_DIRECTORY = next(
+    (
+        folder
+        for folder in [SCRIPT_DIRECTORY, *SCRIPT_DIRECTORY.parents]
+        if (folder / "clan_requests.json").exists()
+    ),
+    None,
+)
 
-#retro - 2B759EF76400A01F890C8DE2C5FBBA1F15C0B015D5AC63D734B7121B8CCDB0E2
-#adeebja - A29830CEDCE14F47508A72790F847FF2DA9A71029C057CD29C630227BB104D03
+if BASE_DIRECTORY is None:
+    raise FileNotFoundError(
+        "Could not find clan_requests.json in this folder or any parent folder."
+    )
 
-def main():
-    if not REQUEST_FILE.exists():
-        raise FileNotFoundError(f"Request packet not found: {REQUEST_FILE}")
+PLAYER_LIST_FILE = BASE_DIRECTORY / "clan_requests.json"
+TEMPLATE_DIRECTORY = BASE_DIRECTORY / "captures" / "player requests"
+RESPONSE_DIRECTORY = BASE_DIRECTORY / "data" / "player data"
+ERROR_LOG_FILE = BASE_DIRECTORY / "player_data_send_test_errors.log"
 
-    request_body = REQUEST_FILE.read_bytes()
+
+# Log errors to a text file in data-collector.
+logging.basicConfig(
+    filename=ERROR_LOG_FILE,
+    level=logging.ERROR,
+    format="%(asctime)s | %(levelname)s | %(message)s",
+    encoding="utf-8",
+)
+
+
+def safe_filename(player_name):
+    """Replace characters that are unsuitable for filenames."""
+    cleaned_name = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", player_name)
+    cleaned_name = cleaned_name.strip(" .")
+    return cleaned_name or "unknown_player"
+
+
+def send_player_request(player):
+    """Send one player's request and save the raw response."""
+    player_name = player["PlayerName"]
+    player_id = player["PlayerID"]
+    dxx_check = player["DxxCheck"]
+    template_name = player["Template"]
+
+    template_file = TEMPLATE_DIRECTORY / template_name
+
+    if not template_file.exists():
+        raise FileNotFoundError(f"Request template not found: {template_file}")
+
+    request_body = template_file.read_bytes()
+
     if len(request_body) < 6:
-        raise ValueError("Request is too small to contain the 6-byte packet header.")
-
-    print("Player Data Request Send Test")
-    print("=============================")
-    print(f"Request body size: {len(request_body)} bytes")
-    print(f"Message counter: {int.from_bytes(request_body[0:2], 'little')}")
-    print(f"Declared payload length: {int.from_bytes(request_body[2:6], 'little')}")
-    print(f"Actual payload length: {len(request_body) - 6}")
-
-    if DXX_CHECK == "PASTE_YOUR_DXXCHECK_VALUE_HERE":
-        raise ValueError("Set DXX_CHECK locally before sending; do not share it.")
+        raise ValueError(
+            f"Request template is too small to contain the 6-byte packet header "
+            f"({len(request_body)} bytes)."
+        )
 
     headers = {
         "User-Agent": "UnityPlayer/2022.3.62f2 (UnityWebRequest/1.0, libcurl/8.10.1-DEV)",
@@ -39,7 +74,7 @@ def main():
         "DxxVersion": "5410",
         "DxxHotVersion": "5400",
         "DxxTime": "0",
-        "DxxCheck": DXX_CHECK,
+        "DxxCheck": dxx_check,
         "DxxType": "10117",
         "DxxREQ": "oy7c",
         "GAME_PLATFORM": "Android",
@@ -47,27 +82,85 @@ def main():
         "X-Unity-Version": "2022.3.62f2",
     }
 
-    print("\nSending request to the captured endpoint...")
-    response = requests.put(URL, headers=headers, data=request_body, timeout=30)
-    print(f"HTTP status: {response.status_code}")
+    response = requests.put(
+        URL,
+        headers=headers,
+        data=request_body,
+        timeout=30,
+    )
+
+    # Raise an error for HTTP failure codes so they are logged.
     response.raise_for_status()
 
-    response_data = response.content
-    print(f"Response size: {len(response_data)} bytes")
-    if len(response_data) >= 6:
-        packet_type = int.from_bytes(response_data[0:2], "little")
-        body_length = int.from_bytes(response_data[2:6], "little")
-        actual_length = len(response_data) - 6
-        print(f"Response packet type: {packet_type}")
-        print(f"Declared body length: {body_length}")
-        print(f"Actual body length: {actual_length}")
-        if body_length != actual_length:
-            print("WARNING: response header length does not match received body.")
-    else:
-        print("WARNING: response is shorter than the 6-byte packet header.")
+    RESPONSE_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
-    RESPONSE_FILE.write_bytes(response_data)
-    print(f"Raw response saved to: {RESPONSE_FILE.name}")
+    output_name = (
+        f"{player_id}_response.data"
+    )
+    response_file = RESPONSE_DIRECTORY / output_name
+    response_file.write_bytes(response.content)
+
+    return response_file, len(response.content)
+
+
+def main():
+    if not PLAYER_LIST_FILE.exists():
+        raise FileNotFoundError(f"Player list not found: {PLAYER_LIST_FILE}")
+
+    with PLAYER_LIST_FILE.open("r", encoding="utf-8") as file:
+        players = json.load(file)
+
+    if not isinstance(players, list):
+        raise ValueError("clan_requests.json must contain a JSON list of players.")
+
+    print("Player Data Request Batch")
+    print("========================")
+    print(f"Players found: {len(players)}")
+    print(f"Templates: {TEMPLATE_DIRECTORY}")
+    print(f"Responses: {RESPONSE_DIRECTORY}")
+    print()
+
+    succeeded = 0
+    failed = 0
+
+    for index, player in enumerate(players, start=1):
+        player_name = player.get("PlayerName", "Unknown player")
+        player_id = player.get("PlayerID", "Unknown ID")
+        template_name = player.get("Template", "Unknown template")
+
+        print(f"[{index}/{len(players)}] {player_name} (ID: {player_id})")
+
+        try:
+            response_file, response_size = send_player_request(player)
+
+            print(f"  Success — saved {response_size} bytes to {response_file.name}")
+            succeeded += 1
+
+        except Exception as error:
+            print(f"  FAILED — {error}")
+            failed += 1
+
+            logging.error(
+                "Player request failed | Player: %s | ID: %s | Template: %s | Error: %s",
+                player_name,
+                player_id,
+                template_name,
+                error,
+            )
+
+        # Pause before sending the next player's request
+        # if index < len(players) - 1:
+        #     print("Waiting 10 seconds before the next request...")
+        #     time.sleep(5)
+
+    print()
+    print("Batch complete")
+    print(f"Successful: {succeeded}")
+    print(f"Failed: {failed}")
+
+    if failed:
+        print(f"See error log: {ERROR_LOG_FILE}")
+
 
 if __name__ == "__main__":
     main()

@@ -1,33 +1,33 @@
 [
     {
         "rank": 1,
+        "player_id": 11371716,
+        "name": "MrStarrr",
+        "cx_score": 4300
+    },
+    {
+        "rank": 2,
         "player_id": 33921460,
         "name": "FryerofChicken",
         "cx_score": 4000
     },
     {
-        "rank": 2,
-        "player_id": 11371716,
-        "name": "MrStarrr",
-        "cx_score": 3600
-    },
-    {
         "rank": 3,
-        "player_id": 86731946,
-        "name": "dhayyyyy",
-        "cx_score": 3400
+        "player_id": 50882530,
+        "name": "AntonSh",
+        "cx_score": 4000
     },
     {
         "rank": 4,
-        "player_id": 50882530,
-        "name": "AntonSh",
-        "cx_score": 3200
+        "player_id": 63623852,
+        "name": "Adeebja",
+        "cx_score": 3600
     },
     {
         "rank": 5,
-        "player_id": 63623852,
-        "name": "Adeebja",
-        "cx_score": 3200
+        "player_id": 86731946,
+        "name": "dhayyyyy",
+        "cx_score": 3400
     },
     {
         "rank": 6,
@@ -67,21 +67,21 @@
     },
     {
         "rank": 12,
+        "player_id": 72039113,
+        "name": "Retrσ",
+        "cx_score": 2000
+    },
+    {
+        "rank": 13,
         "player_id": 16089194,
         "name": "Silverkelt",
         "cx_score": 1800
     },
     {
-        "rank": 13,
+        "rank": 14,
         "player_id": 36760012,
         "name": "Pumchi",
         "cx_score": 1700
-    },
-    {
-        "rank": 14,
-        "player_id": 72039113,
-        "name": "Retrσ",
-        "cx_score": 1600
     },
     {
         "rank": 15,
@@ -99,7 +99,7 @@
         "rank": 17,
         "player_id": 30473184,
         "name": "tRx",
-        "cx_score": 1200
+        "cx_score": 1600
     },
     {
         "rank": 18,
@@ -187,20 +187,20 @@
     },
     {
         "rank": 32,
-        "player_id": 56222416,
-        "name": "silverjaxツ",
-        "cx_score": 400
+        "player_id": 85232848,
+        "name": "PapaSmurf654",
+        "cx_score": 800
     },
     {
         "rank": 33,
-        "player_id": 85232848,
-        "name": "PapaSmurf654",
-        "cx_score": 400
+        "player_id": 86763402,
+        "name": "TheKO",
+        "cx_score": 800
     },
     {
         "rank": 34,
-        "player_id": 86763402,
-        "name": "TheKO",
+        "player_id": 56222416,
+        "name": "silverjaxツ",
         "cx_score": 400
     },
     {
@@ -211,20 +211,20 @@
     },
     {
         "rank": 36,
+        "player_id": 32595492,
+        "name": "Mr.keke",
+        "cx_score": 400
+    },
+    {
+        "rank": 37,
         "player_id": 123602689,
         "name": "RetroTools",
         "cx_score": 200
     },
     {
-        "rank": 37,
+        "rank": 38,
         "player_id": 79561850,
         "name": "Ur$hi⁸",
-        "cx_score": 0
-    },
-    {
-        "rank": 38,
-        "player_id": 32595492,
-        "name": "Mr.keke",
         "cx_score": 0
     },
     {
