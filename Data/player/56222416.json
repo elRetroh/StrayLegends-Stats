@@ -1,0 +1,195 @@
+{
+  "type": "profile",
+  "player_id": 56222416,
+  "name": "silverjaxツ",
+  "cosmetic_ids": [
+    25081,
+    28281
+  ],
+  "atk": 1997096,
+  "hp": 6952642,
+  "clan_id": 24273,
+  "clan_name": "StrayLegends",
+  "clan_level": 18,
+  "main_survivor": 6022,
+  "chaos_fusion_power": 27,
+  "gear": [
+    {
+      "item_id": 56162996,
+      "code": 240311,
+      "rarity": "?11",
+      "level": 1,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 25901578,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 200,
+      "eternal": 3,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 30199715,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 3,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 32567469,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 200,
+      "eternal": 3,
+      "void": 2,
+      "chaos": 4,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 23639945,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 5,
+      "transmute": 4,
+      "f9": 11001,
+      "f10": 31001
+    },
+    {
+      "item_id": 26465232,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    }
+  ],
+  "relic_equipped": 121,
+  "relic_benched_estimate": 20,
+  "relic_total": 141,
+  "benched_pieces_assumed": [
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    }
+  ],
+  "transmute_total": 6,
+  "reso": {
+    "parts": [
+      {
+        "code": 1030101,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
+        "red": 0
+      },
+      {
+        "code": 1030301,
+        "resonance_level": 7,
+        "overload_level": 0,
+        "chips": 12,
+        "red": 0
+      },
+      {
+        "code": 1030401,
+        "resonance_level": 1,
+        "overload_level": 0,
+        "chips": 0,
+        "red": 0
+      },
+      {
+        "code": 1030501,
+        "resonance_level": 5,
+        "overload_level": 0,
+        "chips": 6,
+        "red": 0
+      },
+      {
+        "code": 1030601,
+        "resonance_level": 5,
+        "overload_level": 0,
+        "chips": 6,
+        "red": 0
+      },
+      {
+        "code": 1040201,
+        "resonance_level": 6,
+        "overload_level": 0,
+        "chips": 9,
+        "red": 0
+      }
+    ],
+    "reso_chips": 34,
+    "red_techs": 0
+  },
+  "awakening": {
+    "survivors": [
+      {
+        "type": 6022,
+        "name": "Venato",
+        "instance_id": 53575312,
+        "level": 144,
+        "stars": 6,
+        "awakening": 5,
+        "awaken_cores": 30
+      },
+      {
+        "type": 6010,
+        "name": null,
+        "instance_id": 23893781,
+        "level": 144,
+        "stars": 6,
+        "awakening": 1,
+        "awaken_cores": 1
+      },
+      {
+        "type": 6021,
+        "name": "Taloxa",
+        "instance_id": 44853816,
+        "level": 144,
+        "stars": 6,
+        "awakening": 4,
+        "awaken_cores": 15
+      }
+    ],
+    "synergy_level": 24,
+    "synergy_cores": 16,
+    "team_awaken_cores": 46,
+    "awakening_cores_low": 65,
+    "awakening_cores_high": 92
+  },
+  "warnings": [],
+  "source_file": "56222416_response.data",
+  "counter": 10118
+}

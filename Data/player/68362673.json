@@ -1,0 +1,207 @@
+{
+  "type": "profile",
+  "player_id": 68362673,
+  "name": "csider",
+  "cosmetic_ids": [
+    25100,
+    28000
+  ],
+  "atk": 2473022,
+  "hp": 8482003,
+  "clan_id": 24273,
+  "clan_name": "StrayLegends",
+  "clan_level": 18,
+  "main_survivor": 6022,
+  "chaos_fusion_power": 22,
+  "gear": [
+    {
+      "item_id": 60814359,
+      "code": 250304,
+      "rarity": "?4",
+      "level": 2,
+      "eternal": 0,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 27897789,
+      "code": 110113,
+      "rarity": "?13",
+      "level": 8,
+      "eternal": 0,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 54830110,
+      "code": 240311,
+      "rarity": "?11",
+      "level": 94,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 38616377,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 21,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 4,
+      "transmute": 5,
+      "f9": 12003,
+      "f10": 32001
+    },
+    {
+      "item_id": 45703757,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 2,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 31175048,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 2,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    }
+  ],
+  "relic_equipped": 86,
+  "relic_benched_estimate": 40,
+  "relic_total": 126,
+  "benched_pieces_assumed": [
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    }
+  ],
+  "transmute_total": 10,
+  "reso": {
+    "parts": [
+      {
+        "code": 1030101,
+        "resonance_level": 5,
+        "overload_level": 4,
+        "chips": 11,
+        "red": 0
+      },
+      {
+        "code": 1030301,
+        "resonance_level": 1,
+        "overload_level": 0,
+        "chips": 0,
+        "red": 0
+      },
+      {
+        "code": 1030401,
+        "resonance_level": 1,
+        "overload_level": 0,
+        "chips": 0,
+        "red": 0
+      },
+      {
+        "code": 1030501,
+        "resonance_level": 11,
+        "overload_level": 10,
+        "chips": 52,
+        "red": 0
+      },
+      {
+        "code": 1030601,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
+        "red": 0
+      },
+      {
+        "code": 1040201,
+        "resonance_level": 3,
+        "overload_level": 0,
+        "chips": 2,
+        "red": 0
+      }
+    ],
+    "reso_chips": 66,
+    "red_techs": 0
+  },
+  "awakening": {
+    "survivors": [
+      {
+        "type": 6022,
+        "name": "Venato",
+        "instance_id": 55678936,
+        "level": 169,
+        "stars": 6,
+        "awakening": 5,
+        "awaken_cores": 30
+      },
+      {
+        "type": 6027,
+        "name": "Elaine",
+        "instance_id": 62354443,
+        "level": 169,
+        "stars": 6,
+        "awakening": 3,
+        "awaken_cores": 7
+      },
+      {
+        "type": 6021,
+        "name": "Taloxa",
+        "instance_id": 43813292,
+        "level": 169,
+        "stars": 6,
+        "awakening": 4,
+        "awaken_cores": 15
+      }
+    ],
+    "synergy_level": 49,
+    "synergy_cores": 63,
+    "team_awaken_cores": 52,
+    "awakening_cores_low": 118,
+    "awakening_cores_high": 145
+  },
+  "warnings": [],
+  "source_file": "68362673_response.data",
+  "counter": 10118
+}

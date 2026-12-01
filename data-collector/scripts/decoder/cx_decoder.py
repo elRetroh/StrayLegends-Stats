@@ -15,7 +15,7 @@ HEADER_SIZE = 6
 PACKET_FILE = Path(__file__).resolve().parents[2] / "captures" / "content" / "cx_content.data"
 
 # Data storage locations
-DATA_DIRECTORY = Path(__file__).parent.parent / "data" / "cx"
+DATA_DIRECTORY = Path(__file__).resolve().parents[3] / "Data" / "cx"
 
 CURRENT_FILE = DATA_DIRECTORY / "current.json"
 

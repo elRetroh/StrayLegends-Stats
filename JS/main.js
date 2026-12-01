@@ -77,7 +77,6 @@ function updateDashboard() {
 
 async function loadStatsPlayers() {
     try {
-        // Load current clan names, IDs, and ATK
         const rosterResponse = await fetch("Data/clan/clan_roster.json");
 
         if (!rosterResponse.ok) {
@@ -86,36 +85,55 @@ async function loadStatsPlayers() {
 
         const rosterData = await rosterResponse.json();
 
-        // Keep existing progression data where a player name matches
-        const statsResponse = await fetch("data/player/current.json");
-        const statsByName = new Map();
+        players = await Promise.all(
+            rosterData.players.map(async rosterPlayer => {
+                const playerId = rosterPlayer.PlayerID;
 
-        if (statsResponse.ok) {
-            const statsPlayers = await statsResponse.json();
+                try {
+                    const response = await fetch(`Data/player/${playerId}.json`);
 
-            statsPlayers.forEach(player => {
-                statsByName.set(player.name, player);
-            });
-        } else {
-            console.warn(
-                "Could not load supplementary Stats data; progression columns will show 0."
-            );
-        }
+                    if (!response.ok) {
+                        console.warn(`No decoded profile found for player ${playerId}`);
+                        return {
+                            name: rosterPlayer.Player,
+                            playerId,
+                            totalAtk: rosterPlayer.ATK ?? 0,
+                            relicCore: 0,
+                            transmuteCore: 0,
+                            resoChip: 0,
+                            awakeningCore: 0,
+                            awakeningCoreHigh: 0
+                        };
+                    }
 
-        players = rosterData.players.map(player => {
-            const stats = statsByName.get(player.Player) || {};
+                    const stats = await response.json();
 
-            return {
-                name: player.Player,
-                playerId: player.PlayerID,
-                totalAtk: player.ATK ?? 0,
-                relicCore: stats.relic_total ?? 0,
-                transmuteCore: stats.transmute_total ?? 0,
-                resoChip: stats.reso?.reso_chips ?? 0,
-                awakeningCore: stats.awakening?.awakening_cores_low ?? 0,
-                awakeningCoreHigh: stats.awakening?.awakening_cores_high ?? 0
-            };
-        });
+                    return {
+                        name: stats.name || rosterPlayer.Player,
+                        playerId: stats.player_id ?? playerId,
+                        totalAtk: stats.atk ?? rosterPlayer.ATK ?? 0,
+                        relicCore: stats.relic_total ?? 0,
+                        transmuteCore: stats.transmute_total ?? 0,
+                        resoChip: stats.reso?.reso_chips ?? 0,
+                        awakeningCore: stats.awakening?.awakening_cores_low ?? 0,
+                        awakeningCoreHigh: stats.awakening?.awakening_cores_high ?? 0
+                    };
+                } catch (error) {
+                    console.warn(`Could not load profile for player ${playerId}:`, error);
+
+                    return {
+                        name: rosterPlayer.Player,
+                        playerId,
+                        totalAtk: rosterPlayer.ATK ?? 0,
+                        relicCore: 0,
+                        transmuteCore: 0,
+                        resoChip: 0,
+                        awakeningCore: 0,
+                        awakeningCoreHigh: 0
+                    };
+                }
+            })
+        );
 
         updateDashboard();
         renderPlayerTable();

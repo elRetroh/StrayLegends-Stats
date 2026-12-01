@@ -1,0 +1,168 @@
+{
+  "type": "profile",
+  "player_id": 60345662,
+  "name": "Collador",
+  "cosmetic_ids": [
+    25047,
+    28151
+  ],
+  "atk": 2667158,
+  "hp": 8070983,
+  "clan_id": 24273,
+  "clan_name": "StrayLegends",
+  "clan_level": 18,
+  "main_survivor": 6022,
+  "chaos_fusion_power": 27,
+  "gear": [
+    {
+      "item_id": 40000863,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 23398100,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 220,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 7,
+      "transmute": 5,
+      "f9": 11001,
+      "f10": 31001
+    },
+    {
+      "item_id": 33520011,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 31716036,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 220,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 8,
+      "transmute": 8,
+      "f9": 15004,
+      "f10": 35001
+    },
+    {
+      "item_id": 55116486,
+      "code": 240311,
+      "rarity": "?11",
+      "level": 1,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 42722251,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 12002,
+      "f10": 32002
+    }
+  ],
+  "relic_equipped": 190,
+  "relic_benched_estimate": 0,
+  "relic_total": 190,
+  "benched_pieces_assumed": [],
+  "transmute_total": 44,
+  "reso": {
+    "parts": [
+      {
+        "code": 1030301,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
+        "red": 0
+      },
+      {
+        "code": 1030501,
+        "resonance_level": 9,
+        "overload_level": 6,
+        "chips": 29,
+        "red": 0
+      },
+      {
+        "code": 1030601,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
+        "red": 0
+      },
+      {
+        "code": 1040201,
+        "resonance_level": 5,
+        "overload_level": 1,
+        "chips": 7,
+        "red": 0
+      }
+    ],
+    "reso_chips": 38,
+    "red_techs": 0
+  },
+  "awakening": {
+    "survivors": [
+      {
+        "type": 6022,
+        "name": "Venato",
+        "instance_id": 57133557,
+        "level": 159,
+        "stars": 6,
+        "awakening": 5,
+        "awaken_cores": 30
+      },
+      {
+        "type": 6021,
+        "name": "Taloxa",
+        "instance_id": 47115065,
+        "level": 159,
+        "stars": 6,
+        "awakening": 4,
+        "awaken_cores": 15
+      },
+      {
+        "type": 6013,
+        "name": null,
+        "instance_id": 35849579,
+        "level": 159,
+        "stars": 6,
+        "awakening": 0,
+        "awaken_cores": 0
+      }
+    ],
+    "synergy_level": 39,
+    "synergy_cores": 40,
+    "team_awaken_cores": 45,
+    "awakening_cores_low": 88,
+    "awakening_cores_high": 115
+  },
+  "warnings": [],
+  "source_file": "60345662_response.data",
+  "counter": 10118
+}

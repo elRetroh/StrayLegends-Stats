@@ -1,0 +1,1034 @@
+{
+  "source_file": "123602689_response.data",
+  "decoded_at": "2026-11-30T16:16:34-06:00",
+  "packet_type": 10118,
+  "player_id": 123602689,
+  "name": "RetroTools",
+  "fields": [
+    {
+      "field": 2,
+      "wire_type": 0,
+      "value": 123602689
+    },
+    {
+      "field": 3,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": "RetroTools"
+          },
+          {
+            "field": 4,
+            "wire_type": 0,
+            "value": 123602689
+          }
+        ]
+      }
+    },
+    {
+      "field": 4,
+      "wire_type": 0,
+      "value": 6001
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 65909145
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 110104
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 35
+          }
+        ]
+      }
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66205776
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 260204
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66135242
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 220104
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 65908760
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 130204
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 37
+          }
+        ]
+      }
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66289984
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 240304
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 6,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66135231
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 250204
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 36
+          }
+        ]
+      }
+    },
+    {
+      "field": 7,
+      "wire_type": 0,
+      "value": 4130
+    },
+    {
+      "field": 8,
+      "wire_type": 0,
+      "value": 6728
+    },
+    {
+      "field": 11,
+      "wire_type": 0,
+      "value": 24273
+    },
+    {
+      "field": 12,
+      "wire_type": 2,
+      "value": "StrayLegends"
+    },
+    {
+      "field": 13,
+      "wire_type": 0,
+      "value": 2005
+    },
+    {
+      "field": 14,
+      "wire_type": 0,
+      "value": 1099
+    },
+    {
+      "field": 15,
+      "wire_type": 0,
+      "value": 18
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 65949138
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1010504
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66205707
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1020104
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 65948914
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1020404
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66158670
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1010607
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66205691
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1020505
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 16,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 0,
+            "value": 66158669
+          },
+          {
+            "field": 2,
+            "wire_type": 0,
+            "value": 1010307
+          },
+          {
+            "field": 3,
+            "wire_type": 0,
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "field": 17,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "raw_hex": "ce80c61fcd80c61fd29bb91ffbefc81ff299b91f8bf0c81f"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "field": 18,
+      "wire_type": 0,
+      "value": 1070
+    },
+    {
+      "field": 23,
+      "wire_type": 0,
+      "value": 3001
+    },
+    {
+      "field": 25,
+      "wire_type": 2,
+      "value": {
+        "fields": [
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 22
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 23
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 24
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 25
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 26
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 27
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 28
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 29
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 30
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 31
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 10
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 32
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 11
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 33
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 34
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 12
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 35
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 13
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 14
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 36
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 1
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 15
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 16
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 17
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 18
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 19
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 6
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 1
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 2
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 3
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 4
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 2
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 5
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 6
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 7
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 8
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 3
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 9
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 5
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 20
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 4
+                }
+              ]
+            }
+          },
+          {
+            "field": 1,
+            "wire_type": 2,
+            "value": {
+              "fields": [
+                {
+                  "field": 1,
+                  "wire_type": 0,
+                  "value": 21
+                },
+                {
+                  "field": 2,
+                  "wire_type": 0,
+                  "value": 2
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "field": 34,
+      "wire_type": 2,
+      "value": ""
+    }
+  ]
+}

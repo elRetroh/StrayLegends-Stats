@@ -27,7 +27,7 @@ if BASE_DIRECTORY is None:
 
 PLAYER_LIST_FILE = BASE_DIRECTORY / "clan_requests.json"
 TEMPLATE_DIRECTORY = BASE_DIRECTORY / "captures" / "player requests"
-RESPONSE_DIRECTORY = BASE_DIRECTORY / "data" / "player data"
+RESPONSE_DIRECTORY = BASE_DIRECTORY / "responses" / "player data"
 ERROR_LOG_FILE = BASE_DIRECTORY / "player_data_send_test_errors.log"
 
 
@@ -149,9 +149,27 @@ def main():
             )
 
         # Pause before sending the next player's request
-        # if index < len(players) - 1:
-        #     print("Waiting 10 seconds before the next request...")
-        #     time.sleep(5)
+        if index < len(players) - 1:
+            print("Waiting 5 seconds before the next request...")
+            time.sleep(5)
+
+        if index == 29:
+            print("Reached 30 requests. Pausing for 5 minutes...")
+            time.sleep(300)
+
+        # if len(response_size) == 17:
+        #     print(
+        #         f"  STOP — received a 17-byte response for {player_name} "
+        #         f"(ID: {player_id}). Ending batch."
+        #     )
+
+        #     logging.error(
+        #         "Batch stopped: 17-byte response | Player: %s | ID: %s | Template: %s",
+        #         player_name,
+        #         player_id,
+        #         template_name
+        #     )
+        #     break  
 
     print()
     print("Batch complete")

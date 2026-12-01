@@ -1,0 +1,188 @@
+{
+  "type": "profile",
+  "player_id": 78565039,
+  "name": "Piercerrr",
+  "cosmetic_ids": [
+    25083,
+    28448
+  ],
+  "atk": 2746599,
+  "hp": 8370484,
+  "clan_id": 24273,
+  "clan_name": "StrayLegends",
+  "clan_level": 18,
+  "main_survivor": 6022,
+  "chaos_fusion_power": 27,
+  "gear": [
+    {
+      "item_id": 68963425,
+      "code": 240311,
+      "rarity": "?11",
+      "level": 1,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 42883628,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 1,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 4,
+      "transmute": 6,
+      "f9": 12004,
+      "f10": 32001
+    },
+    {
+      "item_id": 33895137,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 1,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 32058546,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 6,
+      "f9": 15004,
+      "f10": 35001
+    },
+    {
+      "item_id": 20033464,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 0,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 27305505,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 5,
+      "transmute": 6,
+      "f9": 11004,
+      "f10": 31001
+    }
+  ],
+  "relic_equipped": 160,
+  "relic_benched_estimate": 20,
+  "relic_total": 180,
+  "benched_pieces_assumed": [
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    }
+  ],
+  "transmute_total": 42,
+  "reso": {
+    "parts": [
+      {
+        "code": 1030101,
+        "resonance_level": 6,
+        "overload_level": 4,
+        "chips": 14,
+        "red": 0
+      },
+      {
+        "code": 1030301,
+        "resonance_level": 6,
+        "overload_level": 1,
+        "chips": 10,
+        "red": 0
+      },
+      {
+        "code": 1030401,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
+        "red": 0
+      },
+      {
+        "code": 1030501,
+        "resonance_level": 8,
+        "overload_level": 7,
+        "chips": 28,
+        "red": 0
+      },
+      {
+        "code": 1040201,
+        "resonance_level": 5,
+        "overload_level": 1,
+        "chips": 7,
+        "red": 0
+      }
+    ],
+    "reso_chips": 60,
+    "red_techs": 0
+  },
+  "awakening": {
+    "survivors": [
+      {
+        "type": 6022,
+        "name": "Venato",
+        "instance_id": 58502445,
+        "level": 134,
+        "stars": 6,
+        "awakening": 7,
+        "awaken_cores": 90
+      },
+      {
+        "type": 6021,
+        "name": "Taloxa",
+        "instance_id": 47798425,
+        "level": 134,
+        "stars": 6,
+        "awakening": 4,
+        "awaken_cores": 15
+      },
+      {
+        "type": 6010,
+        "name": null,
+        "instance_id": 26920926,
+        "level": 134,
+        "stars": 6,
+        "awakening": 1,
+        "awaken_cores": 1
+      }
+    ],
+    "synergy_level": 14,
+    "synergy_cores": 6,
+    "team_awaken_cores": 106,
+    "awakening_cores_low": 115,
+    "awakening_cores_high": 142
+  },
+  "warnings": [],
+  "source_file": "78565039_response.data",
+  "counter": 10118
+}
