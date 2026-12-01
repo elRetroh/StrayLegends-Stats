@@ -342,6 +342,86 @@ async function loadLMEPlayers() {
             });
         });
 
+        // Current top 30 and previous week's top 30
+        const currentTop30 = players.slice(0, 30);
+        const previousWeekTop30 = previousSnapshots[0]
+            ? previousSnapshots[0].slice(0, 30)
+            : [];
+
+        const currentTop30Total = currentTop30.reduce(
+            (total, player) => total + (player.lme_score || 0),
+            0
+        );
+
+        const previousWeekTop30Total = previousWeekTop30.reduce(
+            (total, player) => total + (player.lme_score || 0),
+            0
+        );
+
+        const currentTop30Average = currentTop30.length > 0
+            ? Math.round(currentTop30Total / currentTop30.length)
+            : 0;
+
+        const top30NetIncrease = previousWeekTop30.length > 0
+            ? currentTop30Total - previousWeekTop30Total
+            : null;
+
+        // Update KPI cards
+        document.getElementById("lme-top30-total").textContent =
+            currentTop30Total.toLocaleString();
+
+        document.getElementById("lme-top30-average").textContent =
+            currentTop30Average.toLocaleString();
+
+        document.getElementById("lme-top30-increase").textContent =
+            top30NetIncrease === null
+                ? "—"
+                : `${top30NetIncrease > 0 ? "+" : ""}${top30NetIncrease.toLocaleString()}`;
+
+        // Find the five largest positive player increases.
+        // Each player's baseline is their highest score across the previous snapshots.
+        const top5IncreasedPlayers = players
+            .map(player => {
+                const previousHigh = previousHighScores.get(player.player_id);
+
+                return {
+                    name: player.name,
+                    currentScore: player.lme_score,
+                    increase: previousHigh === undefined
+                        ? 0
+                        : player.lme_score - previousHigh
+                };
+            })
+            .filter(player => player.increase > 0)
+            .sort((a, b) => b.increase - a.increase)
+            .slice(0, 5);
+
+        // Render the Top 5 Increased Players table
+        const increasedTableBody =
+            document.getElementById("lme-increased-table-body");
+
+        increasedTableBody.innerHTML = "";
+
+        if (top5IncreasedPlayers.length === 0) {
+            increasedTableBody.innerHTML = `
+                <tr>
+                    <td colspan="3">No positive increases found.</td>
+                </tr>
+            `;
+        } else {
+            top5IncreasedPlayers.forEach(player => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>${player.name}</td>
+                    <td>${player.currentScore.toLocaleString()}</td>
+                    <td class="growth-positive">+${player.increase.toLocaleString()}</td>
+                `;
+
+                increasedTableBody.appendChild(row);
+            });
+        }
+
         // Clear the loading message
         tableBody.innerHTML = "";
 
@@ -405,6 +485,38 @@ async function loadLMEPlayers() {
     }
 
 }
+
+// Download the entire LME section as an image
+document.getElementById("lme-image-button").addEventListener("click", async () => {
+    const lmeSection = document.getElementById("lme");
+    const button = document.getElementById("lme-image-button");
+
+    if (!lmeSection || lmeSection.querySelectorAll("#lme-table-body tr").length === 0) {
+        alert("The LME section has not loaded yet.");
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Creating image...";
+
+    try {
+        const canvas = await html2canvas(lmeSection, {
+            backgroundColor: "#191c23",
+            scale: 2
+        });
+
+        const link = document.createElement("a");
+        link.download = "lme-leaderboard.png";
+        link.href = canvas.toDataURL("image/png");
+        link.click();
+    } catch (error) {
+        console.error("Could not create LME image:", error);
+        alert("Could not create the image. Please try again.");
+    } finally {
+        button.disabled = false;
+        button.textContent = "Download LME Image";
+    }
+});
 
 
 // Column Sorting

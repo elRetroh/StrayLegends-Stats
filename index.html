@@ -126,11 +126,61 @@
             </section>
 
             <section class="page-content" id="lme">
-                <h1>Lunar Mine Expedition</h1>
-                <p>LME player statistics and rankings.</p>
+                <div class="lme-heading">
+                    <div>
+                        <h2>Lunar Mine Expedition</h2>
+                    </div>
+
+                    <button
+                        id="lme-image-button"
+                        type="button"
+                        data-html2canvas-ignore
+                    >
+                        Download Image
+                    </button>
+                </div>
 
                 <div id="lme-last-updated">
                     Last updated: Loading...
+                </div>
+
+            <div class="lme-content-width">
+                <div class="lme-kpi-grid">
+                    <div class="lme-kpi-card">
+                        <p>Top 30 Total</p>
+                        <h2 id="lme-top30-total">—</h2>
+                    </div>
+
+                    <div class="lme-kpi-card">
+                        <p>Avg. Top 30</p>
+                        <h2 id="lme-top30-average">—</h2>
+                    </div>
+
+                    <div class="lme-kpi-card">
+                        <p>Total Increase</p>
+                        <h2 id="lme-top30-increase">—</h2>
+                    </div>
+                </div>
+
+                <div class="lme-increased-section">
+                    <h2>Top 5 Increased Players</h2>
+
+                    <div class="table-container">
+                        <table id="lme-increased-table">
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>Current Score</th>
+                                    <th>Increase</th>
+                                </tr>
+                            </thead>
+                            <tbody id="lme-increased-table-body">
+                                <tr>
+                                    <td colspan="3">Loading players...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
 
                 <div class="table-container">
@@ -146,7 +196,10 @@
                             <!-- Player data will be loaded here -->
                         </tbody>
                     </table>
-                </div>
+                </div> 
+            </div>
+
+            
             </section>
 
             <!--Clan Expedition-->
@@ -194,6 +247,7 @@
 
     </div>
 
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
