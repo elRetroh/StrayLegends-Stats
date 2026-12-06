@@ -15,18 +15,6 @@
   "chaos_fusion_power": 10,
   "gear": [
     {
-      "item_id": 40359507,
-      "code": 230215,
-      "rarity": "S",
-      "level": 160,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
       "item_id": 32546826,
       "code": 360116,
       "rarity": "SS",
@@ -34,6 +22,30 @@
       "eternal": 3,
       "void": 0,
       "chaos": 2,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 30150244,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 15003,
+      "f10": 35001
+    },
+    {
+      "item_id": 40359507,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
       "transmute": 0,
       "f9": null,
       "f10": null
@@ -61,18 +73,6 @@
       "transmute": 0,
       "f9": null,
       "f10": null
-    },
-    {
-      "item_id": 30150244,
-      "code": 350116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 5,
-      "f9": 15003,
-      "f10": 35001
     },
     {
       "item_id": 42252087,
@@ -156,6 +156,7 @@
     "awakening_cores_high": 116
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "32595492_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

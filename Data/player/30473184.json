@@ -6,8 +6,8 @@
     25045,
     28364
   ],
-  "atk": 2483452,
-  "hp": 6860205,
+  "atk": 2466842,
+  "hp": 6896971,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
@@ -27,18 +27,6 @@
       "f10": 32001
     },
     {
-      "item_id": 40267480,
-      "code": 310116,
-      "rarity": "SS",
-      "level": 205,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 2,
-      "transmute": 6,
-      "f9": 11004,
-      "f10": 31001
-    },
-    {
       "item_id": 59219402,
       "code": 240311,
       "rarity": "?11",
@@ -46,18 +34,6 @@
       "eternal": 3,
       "void": 0,
       "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 44724605,
-      "code": 360116,
-      "rarity": "SS",
-      "level": 1,
-      "eternal": 1,
-      "void": 2,
-      "chaos": 2,
       "transmute": 0,
       "f9": null,
       "f10": null
@@ -73,6 +49,30 @@
       "transmute": 9,
       "f9": 15004,
       "f10": 35001
+    },
+    {
+      "item_id": 40267480,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 205,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 2,
+      "transmute": 6,
+      "f9": 11004,
+      "f10": 31001
+    },
+    {
+      "item_id": 44724605,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 1,
+      "eternal": 1,
+      "void": 2,
+      "chaos": 2,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     },
     {
       "item_id": 38360553,
@@ -96,9 +96,9 @@
     "parts": [
       {
         "code": 1030101,
-        "resonance_level": 6,
-        "overload_level": 1,
-        "chips": 10,
+        "resonance_level": 2,
+        "overload_level": 0,
+        "chips": 1,
         "red": 0
       },
       {
@@ -110,30 +110,30 @@
       },
       {
         "code": 1030401,
-        "resonance_level": 4,
+        "resonance_level": 1,
         "overload_level": 0,
-        "chips": 4,
+        "chips": 0,
         "red": 0
       },
       {
         "code": 1030501,
-        "resonance_level": 4,
-        "overload_level": 0,
-        "chips": 4,
+        "resonance_level": 7,
+        "overload_level": 6,
+        "chips": 21,
         "red": 0
       },
       {
         "code": 1030601,
-        "resonance_level": 3,
+        "resonance_level": 2,
         "overload_level": 0,
-        "chips": 2,
+        "chips": 1,
         "red": 0
       },
       {
         "code": 1040201,
-        "resonance_level": 5,
-        "overload_level": 1,
-        "chips": 7,
+        "resonance_level": 4,
+        "overload_level": 0,
+        "chips": 4,
         "red": 0
       }
     ],
@@ -177,6 +177,7 @@
     "awakening_cores_high": 82
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "30473184_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

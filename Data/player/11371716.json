@@ -6,50 +6,14 @@
     25037,
     28523
   ],
-  "atk": 2405820,
-  "hp": 7754127,
+  "atk": 2559851,
+  "hp": 8328445,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
   "main_survivor": 6022,
   "chaos_fusion_power": 27,
   "gear": [
-    {
-      "item_id": 59098096,
-      "code": 240315,
-      "rarity": "S",
-      "level": 1,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 32096241,
-      "code": 350116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 6,
-      "f9": 15003,
-      "f10": 35001
-    },
-    {
-      "item_id": 25560095,
-      "code": 320116,
-      "rarity": "SS",
-      "level": 1,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 4,
-      "f9": 12003,
-      "f10": 32001
-    },
     {
       "item_id": 32327948,
       "code": 360116,
@@ -85,6 +49,42 @@
       "transmute": 6,
       "f9": 11004,
       "f10": 31001
+    },
+    {
+      "item_id": 25560095,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 1,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 4,
+      "f9": 12003,
+      "f10": 32001
+    },
+    {
+      "item_id": 32096241,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 6,
+      "f9": 15003,
+      "f10": 35001
+    },
+    {
+      "item_id": 59098096,
+      "code": 240315,
+      "rarity": "S",
+      "level": 1,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     }
   ],
   "relic_equipped": 164,
@@ -158,13 +158,13 @@
         "awaken_cores": 90
       },
       {
-        "type": null,
+        "type": 6010,
         "name": null,
-        "instance_id": null,
-        "level": null,
-        "stars": null,
-        "awakening": 0,
-        "awaken_cores": 0
+        "instance_id": 23030357,
+        "level": 139,
+        "stars": 6,
+        "awakening": 3,
+        "awaken_cores": 7
       },
       {
         "type": 6021,
@@ -178,11 +178,12 @@
     ],
     "synergy_level": 19,
     "synergy_cores": 11,
-    "team_awaken_cores": 93,
-    "awakening_cores_low": 107,
-    "awakening_cores_high": 134
+    "team_awaken_cores": 100,
+    "awakening_cores_low": 114,
+    "awakening_cores_high": 141
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "11371716_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

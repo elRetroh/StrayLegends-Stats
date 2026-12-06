@@ -15,18 +15,6 @@
   "chaos_fusion_power": 27,
   "gear": [
     {
-      "item_id": 40000863,
-      "code": 230215,
-      "rarity": "S",
-      "level": 160,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
       "item_id": 23398100,
       "code": 310116,
       "rarity": "SS",
@@ -37,6 +25,30 @@
       "transmute": 5,
       "f9": 11001,
       "f10": 31001
+    },
+    {
+      "item_id": 42722251,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 12002,
+      "f10": 32002
+    },
+    {
+      "item_id": 55116486,
+      "code": 240311,
+      "rarity": "?11",
+      "level": 1,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     },
     {
       "item_id": 33520011,
@@ -63,28 +75,16 @@
       "f10": 35001
     },
     {
-      "item_id": 55116486,
-      "code": 240311,
-      "rarity": "?11",
-      "level": 1,
+      "item_id": 40000863,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
       "eternal": 3,
       "void": 0,
       "chaos": 0,
       "transmute": 0,
       "f9": null,
       "f10": null
-    },
-    {
-      "item_id": 42722251,
-      "code": 320116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 5,
-      "f9": 12002,
-      "f10": 32002
     }
   ],
   "relic_equipped": 190,
@@ -163,6 +163,7 @@
     "awakening_cores_high": 115
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "60345662_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

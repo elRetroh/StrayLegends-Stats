@@ -6,8 +6,8 @@
     25008,
     28000
   ],
-  "atk": 3105604,
-  "hp": 8723408,
+  "atk": 3109334,
+  "hp": 8440249,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
@@ -15,25 +15,25 @@
   "chaos_fusion_power": 27,
   "gear": [
     {
-      "item_id": 33028758,
-      "code": 360116,
-      "rarity": "SS",
-      "level": 188,
+      "item_id": 26057518,
+      "code": 220311,
+      "rarity": "?11",
+      "level": 1,
       "eternal": 3,
-      "void": 3,
-      "chaos": 6,
+      "void": 0,
+      "chaos": 0,
       "transmute": 0,
       "f9": null,
       "f10": null
     },
     {
-      "item_id": 23111746,
-      "code": 230215,
-      "rarity": "S",
-      "level": 160,
-      "eternal": 2,
-      "void": 0,
-      "chaos": 0,
+      "item_id": 33028758,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 195,
+      "eternal": 3,
+      "void": 3,
+      "chaos": 6,
       "transmute": 0,
       "f9": null,
       "f10": null
@@ -51,28 +51,16 @@
       "f10": 31001
     },
     {
-      "item_id": 30609941,
-      "code": 350116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 5,
-      "f9": 15003,
-      "f10": 35001
-    },
-    {
-      "item_id": 35790396,
-      "code": 320116,
-      "rarity": "SS",
-      "level": 200,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 1,
-      "f9": 12001,
-      "f10": 32001
+      "item_id": 23111746,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 2,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     },
     {
       "item_id": 56382435,
@@ -85,26 +73,44 @@
       "transmute": 0,
       "f9": null,
       "f10": null
-    }
-  ],
-  "relic_equipped": 154,
-  "relic_benched_estimate": 12,
-  "relic_total": 166,
-  "benched_pieces_assumed": [
-    {
-      "chaos": 2,
-      "eternal": 2,
-      "void": 1,
-      "relic": 7
     },
     {
-      "chaos": 1,
-      "eternal": 2,
-      "void": 1,
-      "relic": 5
+      "item_id": 30609941,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 15003,
+      "f10": 35001
     }
   ],
-  "transmute_total": 21,
+  "relic_equipped": 115,
+  "relic_benched_estimate": 30,
+  "relic_total": 145,
+  "benched_pieces_assumed": [
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    },
+    {
+      "chaos": 3,
+      "eternal": 2,
+      "void": 1,
+      "relic": 10
+    }
+  ],
+  "transmute_total": 20,
   "reso": {
     "parts": [
       {
@@ -176,6 +182,7 @@
     "awakening_cores_high": 118
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "86991274_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

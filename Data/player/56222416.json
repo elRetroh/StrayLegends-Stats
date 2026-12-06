@@ -15,6 +15,54 @@
   "chaos_fusion_power": 27,
   "gear": [
     {
+      "item_id": 26465232,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 0,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 23639945,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 5,
+      "transmute": 4,
+      "f9": 11001,
+      "f10": 31001
+    },
+    {
+      "item_id": 32567469,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 200,
+      "eternal": 3,
+      "void": 2,
+      "chaos": 4,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 30199715,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 3,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
       "item_id": 56162996,
       "code": 240311,
       "rarity": "?11",
@@ -34,54 +82,6 @@
       "eternal": 3,
       "void": 4,
       "chaos": 6,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 30199715,
-      "code": 350116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 3,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 32567469,
-      "code": 360116,
-      "rarity": "SS",
-      "level": 200,
-      "eternal": 3,
-      "void": 2,
-      "chaos": 4,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 23639945,
-      "code": 310116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 5,
-      "transmute": 4,
-      "f9": 11001,
-      "f10": 31001
-    },
-    {
-      "item_id": 26465232,
-      "code": 230215,
-      "rarity": "S",
-      "level": 160,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 0,
       "transmute": 0,
       "f9": null,
       "f10": null
@@ -190,6 +190,7 @@
     "awakening_cores_high": 92
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "56222416_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

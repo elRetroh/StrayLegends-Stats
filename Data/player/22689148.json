@@ -6,8 +6,8 @@
     25021,
     28490
   ],
-  "atk": 2333377,
-  "hp": 7630231,
+  "atk": 2396354,
+  "hp": 7738758,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
@@ -15,16 +15,40 @@
   "chaos_fusion_power": 18,
   "gear": [
     {
-      "item_id": 29579544,
-      "code": 350116,
+      "item_id": 40672567,
+      "code": 320116,
       "rarity": "SS",
       "level": 215,
-      "eternal": 5,
+      "eternal": 4,
       "void": 4,
       "chaos": 6,
+      "transmute": 1,
+      "f9": 12001,
+      "f10": 32001
+    },
+    {
+      "item_id": 32289131,
+      "code": 360116,
+      "rarity": "SS",
+      "level": 205,
+      "eternal": 3,
+      "void": 0,
+      "chaos": 2,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
+    },
+    {
+      "item_id": 23128297,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 210,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 4,
       "transmute": 6,
-      "f9": 15003,
-      "f10": 35001
+      "f9": 11004,
+      "f10": 31001
     },
     {
       "item_id": 24767487,
@@ -51,47 +75,23 @@
       "f10": null
     },
     {
-      "item_id": 23128297,
-      "code": 310116,
-      "rarity": "SS",
-      "level": 210,
-      "eternal": 4,
-      "void": 4,
-      "chaos": 4,
-      "transmute": 6,
-      "f9": 11004,
-      "f10": 31001
-    },
-    {
-      "item_id": 40672567,
-      "code": 320116,
+      "item_id": 29579544,
+      "code": 350116,
       "rarity": "SS",
       "level": 215,
-      "eternal": 4,
+      "eternal": 5,
       "void": 4,
       "chaos": 6,
-      "transmute": 1,
-      "f9": 12001,
-      "f10": 32001
-    },
-    {
-      "item_id": 32289131,
-      "code": 360116,
-      "rarity": "SS",
-      "level": 205,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 2,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
+      "transmute": 7,
+      "f9": 15003,
+      "f10": 35001
     }
   ],
   "relic_equipped": 126,
   "relic_benched_estimate": 0,
   "relic_total": 126,
   "benched_pieces_assumed": [],
-  "transmute_total": 29,
+  "transmute_total": 33,
   "reso": {
     "parts": [
       {
@@ -125,7 +125,7 @@
         "type": 6022,
         "name": "Venato",
         "instance_id": 53950106,
-        "level": 129,
+        "level": 139,
         "stars": 6,
         "awakening": 5,
         "awaken_cores": 30
@@ -134,7 +134,7 @@
         "type": 6013,
         "name": null,
         "instance_id": 30537989,
-        "level": 129,
+        "level": 139,
         "stars": 6,
         "awakening": 3,
         "awaken_cores": 7
@@ -143,19 +143,20 @@
         "type": 6021,
         "name": "Taloxa",
         "instance_id": 44311505,
-        "level": 129,
+        "level": 139,
         "stars": 6,
         "awakening": 4,
         "awaken_cores": 15
       }
     ],
-    "synergy_level": 9,
-    "synergy_cores": 3,
+    "synergy_level": 19,
+    "synergy_cores": 11,
     "team_awaken_cores": 52,
-    "awakening_cores_low": 58,
-    "awakening_cores_high": 85
+    "awakening_cores_low": 66,
+    "awakening_cores_high": 93
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "22689148_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

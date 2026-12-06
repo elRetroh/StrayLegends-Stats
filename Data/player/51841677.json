@@ -6,26 +6,14 @@
     25094,
     28115
   ],
-  "atk": 3077712,
-  "hp": 9829171,
+  "atk": 3076385,
+  "hp": 9771718,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
   "main_survivor": 6022,
   "chaos_fusion_power": 33,
   "gear": [
-    {
-      "item_id": 23999399,
-      "code": 230215,
-      "rarity": "S",
-      "level": 160,
-      "eternal": 2,
-      "void": 0,
-      "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
     {
       "item_id": 28002812,
       "code": 320116,
@@ -39,16 +27,16 @@
       "f10": 32001
     },
     {
-      "item_id": 28806704,
-      "code": 350116,
+      "item_id": 31072907,
+      "code": 360116,
       "rarity": "SS",
-      "level": 220,
+      "level": 1,
       "eternal": 5,
       "void": 4,
-      "chaos": 7,
-      "transmute": 7,
-      "f9": 15004,
-      "f10": 35001
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     },
     {
       "item_id": 22513805,
@@ -75,16 +63,28 @@
       "f10": null
     },
     {
-      "item_id": 31072907,
-      "code": 360116,
-      "rarity": "SS",
-      "level": 1,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 6,
+      "item_id": 23999399,
+      "code": 230215,
+      "rarity": "S",
+      "level": 160,
+      "eternal": 2,
+      "void": 0,
+      "chaos": 0,
       "transmute": 0,
       "f9": null,
       "f10": null
+    },
+    {
+      "item_id": 28806704,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 220,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 7,
+      "transmute": 7,
+      "f9": 15004,
+      "f10": 35001
     }
   ],
   "relic_equipped": 192,
@@ -190,6 +190,7 @@
     "awakening_cores_high": 186
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "51841677_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

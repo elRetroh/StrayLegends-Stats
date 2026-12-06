@@ -6,56 +6,20 @@
     25100,
     28504
   ],
-  "atk": 2571574,
-  "hp": 7611595,
+  "atk": 2567147,
+  "hp": 7922815,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
   "main_survivor": 6022,
-  "chaos_fusion_power": 27,
+  "chaos_fusion_power": 28,
   "gear": [
-    {
-      "item_id": 22602120,
-      "code": 310116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 9,
-      "f9": 11004,
-      "f10": 31001
-    },
-    {
-      "item_id": 29005327,
-      "code": 350116,
-      "rarity": "SS",
-      "level": 215,
-      "eternal": 5,
-      "void": 4,
-      "chaos": 6,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
-    {
-      "item_id": 42833809,
-      "code": 220315,
-      "rarity": "S",
-      "level": 12,
-      "eternal": 3,
-      "void": 0,
-      "chaos": 0,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
-    },
     {
       "item_id": 31391028,
       "code": 360116,
       "rarity": "SS",
       "level": 215,
-      "eternal": 5,
+      "eternal": 3,
       "void": 4,
       "chaos": 6,
       "transmute": 0,
@@ -75,6 +39,42 @@
       "f10": 34001
     },
     {
+      "item_id": 29005327,
+      "code": 350116,
+      "rarity": "SS",
+      "level": 215,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 15003,
+      "f10": 35001
+    },
+    {
+      "item_id": 22602120,
+      "code": 310116,
+      "rarity": "SS",
+      "level": 210,
+      "eternal": 4,
+      "void": 4,
+      "chaos": 4,
+      "transmute": 5,
+      "f9": 11001,
+      "f10": 31001
+    },
+    {
+      "item_id": 24762781,
+      "code": 320116,
+      "rarity": "SS",
+      "level": 201,
+      "eternal": 5,
+      "void": 4,
+      "chaos": 6,
+      "transmute": 5,
+      "f9": 12003,
+      "f10": 32001
+    },
+    {
       "item_id": 28953077,
       "code": 230215,
       "rarity": "S",
@@ -87,23 +87,10 @@
       "f10": null
     }
   ],
-  "relic_equipped": 188,
-  "relic_benched_estimate": 12,
-  "relic_total": 200,
-  "benched_pieces_assumed": [
-    {
-      "chaos": 2,
-      "eternal": 2,
-      "void": 1,
-      "relic": 7
-    },
-    {
-      "chaos": 1,
-      "eternal": 2,
-      "void": 1,
-      "relic": 5
-    }
-  ],
+  "relic_equipped": 206,
+  "relic_benched_estimate": 0,
+  "relic_total": 206,
+  "benched_pieces_assumed": [],
   "transmute_total": 40,
   "reso": {
     "parts": [
@@ -190,6 +177,7 @@
     "awakening_cores_high": 114
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "53570069_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }

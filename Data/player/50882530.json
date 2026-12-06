@@ -6,8 +6,8 @@
     25080,
     28074
   ],
-  "atk": 3221497,
-  "hp": 9147986,
+  "atk": 3249494,
+  "hp": 9278776,
   "clan_id": 24273,
   "clan_name": "StrayLegends",
   "clan_level": 18,
@@ -15,16 +15,16 @@
   "chaos_fusion_power": 27,
   "gear": [
     {
-      "item_id": 40372430,
-      "code": 320116,
+      "item_id": 30367427,
+      "code": 340116,
       "rarity": "SS",
-      "level": 210,
-      "eternal": 4,
+      "level": 215,
+      "eternal": 5,
       "void": 4,
-      "chaos": 4,
+      "chaos": 6,
       "transmute": 5,
-      "f9": 12001,
-      "f10": 32001
+      "f9": 14003,
+      "f10": 34001
     },
     {
       "item_id": 36212070,
@@ -39,16 +39,16 @@
       "f10": null
     },
     {
-      "item_id": 23792617,
-      "code": 310116,
+      "item_id": 32045691,
+      "code": 350116,
       "rarity": "SS",
-      "level": 210,
-      "eternal": 4,
+      "level": 215,
+      "eternal": 3,
       "void": 4,
-      "chaos": 4,
-      "transmute": 8,
-      "f9": 11004,
-      "f10": 31001
+      "chaos": 6,
+      "transmute": 0,
+      "f9": null,
+      "f10": null
     },
     {
       "item_id": 35927208,
@@ -63,28 +63,28 @@
       "f10": null
     },
     {
-      "item_id": 30367427,
-      "code": 340116,
+      "item_id": 40372430,
+      "code": 320116,
       "rarity": "SS",
-      "level": 215,
-      "eternal": 5,
+      "level": 210,
+      "eternal": 4,
       "void": 4,
-      "chaos": 6,
+      "chaos": 4,
       "transmute": 5,
-      "f9": 14003,
-      "f10": 34001
+      "f9": 12001,
+      "f10": 32001
     },
     {
-      "item_id": 32045691,
-      "code": 350116,
+      "item_id": 23792617,
+      "code": 310116,
       "rarity": "SS",
-      "level": 215,
-      "eternal": 3,
+      "level": 210,
+      "eternal": 4,
       "void": 4,
-      "chaos": 6,
-      "transmute": 0,
-      "f9": null,
-      "f10": null
+      "chaos": 4,
+      "transmute": 8,
+      "f9": 11004,
+      "f10": 31001
     }
   ],
   "relic_equipped": 190,
@@ -184,6 +184,7 @@
     "awakening_cores_high": 170
   },
   "warnings": [],
+  "counter": 10118,
   "source_file": "50882530_response.data",
-  "counter": 10118
+  "decoded_at": "2026-12-06T13:20:18-06:00"
 }
