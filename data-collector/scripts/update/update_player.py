@@ -2,7 +2,7 @@
 """Run the Stray Legends player-data request and decoder in sequence.
 
 The script locates the data-collector directory by finding:
-    scripts/request/player_data_sent_test.py
+    scripts/player_data_send_test.py
     scripts/decoder/player_data_decoder.py
 
 It can be placed anywhere inside the data-collector directory tree.
@@ -17,7 +17,7 @@ def find_data_collector_root() -> Path:
     script_path = Path(__file__).resolve()
 
     for candidate in (script_path.parent, *script_path.parents):
-        fetcher = candidate / "scripts" / "request" / "player_data_sent_test.py"
+        fetcher = candidate / "scripts" / "player_data_send_test.py"
         decoder = candidate / "scripts" / "decoder" / "player_data_decoder.py"
 
         if fetcher.is_file() and decoder.is_file():
@@ -25,7 +25,7 @@ def find_data_collector_root() -> Path:
 
     raise FileNotFoundError(
         "Could not locate data-collector root. Expected both "
-        "'scripts/request/player_data_sent_test.py' and "
+        "'scripts/player_data_send_request.py' and "
         "'scripts/decoder/player_data_decoder.py' in the same data-collector folder."
     )
 
@@ -52,7 +52,7 @@ def run_script(script: Path, working_directory: Path) -> None:
 def main() -> int:
     try:
         base_directory = find_data_collector_root()
-        fetcher = base_directory / "scripts" / "request" / "player_data_sent_test.py"
+        fetcher = base_directory / "scripts" / "player_data_send_test.py"
         decoder = base_directory / "scripts" / "decoder" / "player_data_decoder.py"
 
         print("Stray Legends - Player Data Updater")
