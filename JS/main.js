@@ -254,7 +254,7 @@ async function loadLMEPlayers() {
     try {
 
         // Load the current leaderboard
-        const response = await fetch("data/lme/current.json");
+        const response = await fetch("Data/lme/current.json");
 
         if (!response.ok) {
             throw new Error("Could not load LME player data.");
@@ -263,7 +263,7 @@ async function loadLMEPlayers() {
         const players = await response.json();
 
         // Load the last updated timestamp
-        const timestampResponse = await fetch("data/lme/last_updated.json");
+        const timestampResponse = await fetch("Data/lme/last_updated.json");
 
         if (timestampResponse.ok) {
             const timestampData = await timestampResponse.json();
@@ -282,7 +282,7 @@ async function loadLMEPlayers() {
         let historyFiles = [];
 
         try {
-            const historyResponse = await fetch("data/lme/history/index.json");
+            const historyResponse = await fetch("Data/lme/history/index.json");
 
             if (historyResponse.ok) {
                 historyFiles = await historyResponse.json();
@@ -387,7 +387,7 @@ async function loadLMEPlayers() {
                 return {
                     name: player.name,
                     currentScore: player.lme_score,
-                    increase: previousHigh === undefined
+                    increase: previousHigh === undefined || previousHigh <= 0
                         ? 0
                         : player.lme_score - previousHigh
                 };
@@ -443,7 +443,7 @@ async function loadLMEPlayers() {
 
             scoreCell.textContent = currentScore.toLocaleString();
 
-            if (previousHigh !== undefined) {
+            if (previousHigh !== undefined && previousHigh > 0) {
 
                 const growth = currentScore - previousHigh;
 

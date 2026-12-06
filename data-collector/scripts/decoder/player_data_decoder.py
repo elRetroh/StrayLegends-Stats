@@ -1,24 +1,31 @@
 #!/usr/bin/env python3
-"""Decode Stray Legends player response captures into mapped per-player JSON.
-
-Input:    data-collector/responses/player data/*.data
-Output:   Data/player/*.json
-History:  Data/player/history (previous run only)
-
-Field mappings and calculations are carried over from player_data_decoderOLD.py.
-Unmapped fields are not guessed; this version retains the mapped schema.
 """
-from pathlib import Path
+sio_decode.py - decode captured Survivor.io *responses* (.data files).
+
+Reads response bytes you already captured and turns them into readable stats.
+It does not build, sign or send requests. Request files are detected and
+skipped, so tokens in them are never printed.
+
+Usage:
+    python3 sio_decode.py content_12.data                 # readable report
+    python3 sio_decode.py *.data --json                   # JSON output
+    python3 sio_decode.py *.data --csv roster.csv         # append roster rows
+
+Frame layout (all confirmed on captures):
+    bytes 0-1   uint16 little-endian, message counter (response = request + 1)
+    bytes 2-5   uint32 little-endian, payload length
+    bytes 6-    protobuf payload
+
+Field meanings are marked CONFIRMED (matched against in-game screens) or
+LIKELY / UNKNOWN. Cost tables come from the community charts you supplied.
+"""
+import argparse
+import csv
 import datetime
 import json
-import shutil
+import os
 import struct
-
-ROOT = Path(__file__).resolve().parents[2]  # repository/data-collector
-RESPONSE_DIRECTORY = ROOT / "responses" / "player data"
-PROJECT_ROOT = ROOT.parent
-OUTPUT_DIRECTORY = PROJECT_ROOT / "Data" / "player"
-HISTORY_DIRECTORY = OUTPUT_DIRECTORY / "history"
+import sys
 
 # --------------------------------------------------------------------------
 # Cost tables (cumulative sums are computed from these per-level costs)
@@ -321,62 +328,120 @@ def decode_summary(top):
     return {"type": "summary", "players": rows}
 
 
+# --------------------------------------------------------------------------
+# Output
+# --------------------------------------------------------------------------
+def fmt(n):
+    return f"{n:,}" if isinstance(n, int) else str(n)
 
-def rotate_history():
-    """Replace history with the JSON files from the current output generation."""
-    OUTPUT_DIRECTORY.mkdir(parents=True, exist_ok=True)
-    HISTORY_DIRECTORY.mkdir(parents=True, exist_ok=True)
-    for item in HISTORY_DIRECTORY.iterdir():
-        if item.is_dir() and not item.is_symlink():
-            shutil.rmtree(item)
-        else:
-            item.unlink()
-    previous = [p for p in OUTPUT_DIRECTORY.glob("*.json") if p.is_file()]
-    for path in previous:
-        shutil.move(str(path), str(HISTORY_DIRECTORY / path.name))
-    return len(previous)
+
+def report_profile(r):
+    print(f"{r['name']}  (ID {r['player_id']})   clan: {r['clan_name']} "
+          f"[{r['clan_id']}], clan level {r['clan_level']}")
+    print(f"  ATK {fmt(r['atk'])}   HP {fmt(r['hp'])}   "
+          f"Chaos Fusion Power {r['chaos_fusion_power']}")
+    print("\n  Gear")
+    print("    code     rar  lvl  eternal void chaos transmute")
+    for g in r["gear"]:
+        print(f"    {g['code']:<8} {g['rarity']:<4} {g['level']:<4} {g['eternal']:<7} "
+              f"{g['void']:<4} {g['chaos']:<5} {g['transmute']}")
+    print(f"\n  Relic cores     {r['relic_total']}  "
+          f"(equipped {r['relic_equipped']} + benched estimate {r['relic_benched_estimate']})")
+    for b in r["benched_pieces_assumed"]:
+        print(f"    assumed benched SS piece: chaos {b['chaos']}, eternal {b['eternal']}, "
+              f"void {b['void']} -> {b['relic']} cores")
+    print(f"  Transmute cores {r['transmute_total']}")
+    rs = r["reso"]
+    print(f"  Reso chips      {rs['reso_chips']}   (red techs: {rs['red_techs']})")
+    for p in rs["parts"]:
+        print(f"    part {p['code']}: resonance {p['resonance_level']}, "
+              f"overload {p['overload_level']} -> {p['chips']} chips, {p['red']} red")
+    a = r["awakening"]
+    print(f"  Awakening cores {a['awakening_cores_low']} - {a['awakening_cores_high']}  "
+          f"(synergy {a['synergy_level']} = {a['synergy_cores']}, team = {a['team_awaken_cores']}, "
+          f"plus estimated passives)")
+    for s in a["survivors"]:
+        label = s["name"] or s["type"]
+        print(f"    {label}: Lv {s['level']}, {s['stars']} stars, awakening "
+              f"{s['awakening']} -> {s['awaken_cores']} cores")
+    for w in r["warnings"]:
+        print(f"  ! {w}")
+
+
+def report_summary(r):
+    print(f"{'ID':>11}  {'name':<14} {'ATK':>12} {'HP':>12}  last active (UTC)")
+    for p in r["players"]:
+        print(f"{p['player_id']:>11}  {(p['name'] or '-'):<14} "
+              f"{fmt(p['atk']) if p['atk'] is not None else '-':>12} "
+              f"{fmt(p['hp']) if p['hp'] is not None else '-':>12}  "
+              f"{p['last_active_utc'] or '-'}")
+
+
+CSV_COLUMNS = ["player_id", "name", "clan_id", "clan_name", "atk", "hp",
+               "chaos_fusion_power", "relic_total", "transmute_total",
+               "reso_chips", "red_techs", "awakening_low", "awakening_high"]
+
+
+def csv_row(r):
+    return {"player_id": r["player_id"], "name": r["name"], "clan_id": r["clan_id"],
+            "clan_name": r["clan_name"], "atk": r["atk"], "hp": r["hp"],
+            "chaos_fusion_power": r["chaos_fusion_power"],
+            "relic_total": r["relic_total"], "transmute_total": r["transmute_total"],
+            "reso_chips": r["reso"]["reso_chips"], "red_techs": r["reso"]["red_techs"],
+            "awakening_low": r["awakening"]["awakening_cores_low"],
+            "awakening_high": r["awakening"]["awakening_cores_high"]}
 
 
 def main():
-    if not RESPONSE_DIRECTORY.is_dir():
-        raise FileNotFoundError(f"Response folder not found: {RESPONSE_DIRECTORY}")
-    response_files = sorted(RESPONSE_DIRECTORY.glob("*.data"))
-    if not response_files:
-        print(f"No .data response files found in {RESPONSE_DIRECTORY}")
-        return
+    ap = argparse.ArgumentParser(description="Decode captured Survivor.io responses.")
+    ap.add_argument("files", nargs="+")
+    ap.add_argument("--json", action="store_true", help="print JSON instead of a report")
+    ap.add_argument("--csv", metavar="FILE", help="append profile rows to a CSV roster")
+    args = ap.parse_args()
 
-    moved = rotate_history()
-    print(f"Moved {moved} previous JSON file(s) into history.")
-    succeeded = failed = 0
-    for path in response_files:
+    results, profiles = [], []
+    for path in args.files:
         try:
-            counter, top, frame_warnings = read_frame(path)
-            kind = detect(top)
-            if kind == "request":
-                print(f"Skipped request file: {path.name}")
-                continue
-            if kind == "profile":
-                result = decode_profile(top)
-                pid = result.get("player_id")
-                filename = f"{pid}.json" if pid is not None else f"{path.stem}.json"
-            elif kind == "summary":
-                result = decode_summary(top)
-                filename = f"{path.stem}_summary.json"
-            else:
-                raise ValueError(f"Unrecognized response layout (fields {sorted({f for f, _, _ in top})})")
+            counter, top, warn = read_frame(path)
+        except (OSError, ValueError, IndexError) as e:
+            print(f"{path}: could not read ({e})", file=sys.stderr)
+            continue
+        kind = detect(top)
+        if kind == "request":
+            print(f"{path}: request file, skipped (contains credentials; "
+                  f"decode responses only)", file=sys.stderr)
+            continue
+        if kind == "profile":
+            r = decode_profile(top)
+            profiles.append(r)
+        elif kind == "summary":
+            r = decode_summary(top)
+        else:
+            print(f"{path}: unrecognized response layout "
+                  f"(top-level fields {sorted({f for f, _, _ in top})})", file=sys.stderr)
+            continue
+        r["file"] = os.path.basename(path)
+        r["counter"] = counter
+        r.setdefault("warnings", []).extend(warn)
+        results.append(r)
 
-            result["source_file"] = path.name
-            result["counter"] = counter
-            result.setdefault("warnings", []).extend(frame_warnings)
-            output_path = OUTPUT_DIRECTORY / filename
-            output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
-            print(f"Decoded {path.name} -> {output_path.name} ({result.get('name') or result.get('type')})")
-            succeeded += 1
-        except (OSError, ValueError, IndexError, struct.error) as exc:
-            print(f"FAILED {path.name}: {exc}")
-            failed += 1
-    print(f"Finished: {succeeded} decoded, {failed} failed. Current JSON folder: {OUTPUT_DIRECTORY}")
-    print(f"Previous run JSON: {HISTORY_DIRECTORY}")
+    if args.json:
+        print(json.dumps(results, ensure_ascii=False, indent=2))
+    else:
+        for r in results:
+            print(f"== {r['file']} ({r['type']}, counter {r['counter']:#06x})")
+            (report_profile if r["type"] == "profile" else report_summary)(r)
+            print()
+
+    if args.csv and profiles:
+        new = not os.path.exists(args.csv) or os.path.getsize(args.csv) == 0
+        with open(args.csv, "a", newline="", encoding="utf-8-sig") as fh:
+            w = csv.DictWriter(fh, fieldnames=CSV_COLUMNS)
+            if new:
+                w.writeheader()
+            for r in profiles:
+                w.writerow(csv_row(r))
+        print(f"appended {len(profiles)} row(s) to {args.csv}", file=sys.stderr)
 
 
 if __name__ == "__main__":

@@ -11,18 +11,24 @@ from datetime import datetime
 PACKET_TYPE = 30906
 HEADER_SIZE = 6
 
-# Location of our test packet
-PACKET_FILE = Path(__file__).resolve().parents[2] / "captures" / "content" / "lme_content.data"
+# Location of the captured LME packet
+PACKET_FILE = (
+    Path(__file__).resolve().parents[2]
+    / "captures"
+    / "content"
+    / "lme_content.data"
+)
 
-# Data storage locations
-DATA_DIRECTORY = Path(__file__).resolve().parents[2] / "data" / "lme"
+# Website data storage location
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+DATA_DIRECTORY = PROJECT_ROOT / "Data" / "lme"
 
 CURRENT_FILE = DATA_DIRECTORY / "current.json"
-
 HISTORY_DIRECTORY = DATA_DIRECTORY / "history"
 
 MAX_HISTORY = 3
 
+print("LME output folder:", DATA_DIRECTORY)
 
 def decode_packet(packet_data):
 
